@@ -163,7 +163,7 @@ boss:{label:"Boss",xp:200,color:"#9b59b6",cls:"btn-p"}
 
 const GREFS=["Call of Duty","Far Cry","Need for Speed","Mashed","Andere"];
 
-const DSTATE={xp:0,malaria:0,wanted:0,malariaElapsed:0,malariaTimerRunning:false,malariaLastTick:null,challenges:[],log:[]};
+const DSTATE={xp:0,malaria:0,wanted:0,lastMalariaTick:null,challenges:[],log:[]};
 
 // ============================================================
 // STORAGE — localStorage (rock solid on iOS)
@@ -172,8 +172,7 @@ const SKEY="jga-lms-v1";
 
 function save(state){
   try{
-    const s={...state,malariaLastTick:state.malariaTimerRunning?Date.now():null};
-    localStorage.setItem(SKEY,JSON.stringify(s));
+    localStorage.setItem(SKEY,JSON.stringify(state));
   }catch(e){console.error("Save fail",e)}
 }
 
@@ -182,15 +181,6 @@ function load(){
     const raw=localStorage.getItem(SKEY);
     if(!raw)return null;
     const p=JSON.parse(raw);
-    // Recalc malaria if timer was running
-    if(p.malariaTimerRunning&&p.malariaLastTick){
-      const add=Math.floor((Date.now()-p.malariaLastTick)/1000);
-      p.malariaElapsed=(p.malariaElapsed||0)+add;
-      const ticks=Math.floor(p.malariaElapsed/3600);
-      const nm=Math.min(100,ticks*10);
-      if(nm>(p.malaria||0))p.malaria=nm;
-      p.malariaLastTick=Date.now();
-    }
     return{...DSTATE,...p};
   }catch(e){return null}
 }
@@ -202,7 +192,6 @@ function decState(c){try{return{...DSTATE,...JSON.parse(decodeURIComponent(escap
 // HELPERS
 // ============================================================
 function getRank(xp){for(let i=RANKS.length-1;i>=0;i--)if(xp>=RANKS[i].min)return{...RANKS[i],idx:i};return{...RANKS[0],idx:0}}
-function fmtT(s){return`${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
 function ts(){return new Date().toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})}
 function toast(msg,dur=2000){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur)}
 function $(s,p){return(p||document).querySelector(s)}
@@ -211,6 +200,8 @@ function h(tag,attrs,...ch){
   if(attrs)Object.entries(attrs).forEach(([k,v])=>{
     if(k==='style'&&typeof v==='object')Object.assign(el.style,v);
     else if(k.startsWith('on'))el.addEventListener(k.slice(2).toLowerCase(),v);
+    else if(k==='disabled'){if(v)el.setAttribute(k,'');else el.removeAttribute(k)}
+    else if(typeof v==='boolean'){if(v)el.setAttribute(k,'');else el.removeAttribute(k)}
     else el.setAttribute(k,v);
   });
   ch.flat(Infinity).forEach(c=>{if(c!=null)el.append(typeof c==='string'?document.createTextNode(c):c)});
@@ -222,7 +213,6 @@ function h(tag,attrs,...ch){
 // ============================================================
 let S=load()||{...DSTATE};
 let tab='hud';
-let timerInterval=null;
 let showChForm=false;
 
 function setState(fn){
@@ -232,42 +222,6 @@ function setState(fn){
 }
 
 function addLog(text,type){S.log=[{time:ts(),text,type},...S.log.slice(0,199)]}
-
-// ============================================================
-// TIMER
-// ============================================================
-function startTimer(){
-  if(timerInterval)return;
-  timerInterval=setInterval(()=>{
-    S.malariaElapsed++;
-    const oldT=Math.floor((S.malariaElapsed-1)/3600);
-    const newT=Math.floor(S.malariaElapsed/3600);
-    if(newT>oldT&&S.malaria<100){
-      S.malaria=Math.min(100,S.malaria+10);
-      addLog(`🦟 Malaria +10% → ${S.malaria}%`,'malaria');
-    }
-    S.malariaLastTick=Date.now();
-    save(S);
-    // Only re-render the timer display, not full render (performance)
-    const td=$('#timer-display');if(td)td.textContent=fmtT(S.malariaElapsed);
-    const cd=$('#timer-countdown');if(cd)cd.textContent='Nächster +10% in '+fmtT(3600-(S.malariaElapsed%3600));
-    // Full render on malaria tick
-    if(newT>oldT)render();
-  },1000);
-}
-
-function stopTimer(){clearInterval(timerInterval);timerInterval=null}
-
-function toggleTimer(){
-  S.malariaTimerRunning=!S.malariaTimerRunning;
-  S.malariaLastTick=S.malariaTimerRunning?Date.now():null;
-  addLog(S.malariaTimerRunning?'⏱ Timer gestartet':'⏸ Timer pausiert','system');
-  if(S.malariaTimerRunning)startTimer();else stopTimer();
-  save(S);render();
-}
-
-// Resume timer if it was running
-if(S.malariaTimerRunning)startTimer();
 
 // Save on background
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save(S)});
@@ -359,21 +313,42 @@ function render(){
     }));
 
     // Malaria section
-    content.append(makeSec('🦟','Malaria-Timer','or',()=>{
+    content.append(makeSec('🦟','Malaria','or',()=>{
       const el=h('div');
       const tc=h('div',{class:'card'});
-      const ttop=h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'10px'}});
-      const tleft=h('div');
-      tleft.append(h('div',{id:'timer-display',style:{fontSize:'24px',fontWeight:'700',color:S.malariaTimerRunning?'var(--org)':'var(--dim)',fontFamily:'monospace',letterSpacing:'2px'}},fmtT(S.malariaElapsed)));
-      tleft.append(h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:S.malariaTimerRunning?'var(--org)':'var(--dim)'}},S.malariaTimerRunning?'▶ LÄUFT':'⏸ PAUSE'));
-      ttop.append(tleft);
-      ttop.append(h('button',{class:`btn btn-big ${S.malariaTimerRunning?'btn-r':'btn-g'}`,onClick:toggleTimer},S.malariaTimerRunning?'⏸ STOP':'▶ START'));
-      tc.append(ttop);
-      tc.append(h('div',{id:'timer-countdown',style:{fontFamily:'monospace',fontSize:'10px',color:'var(--dim)',marginBottom:'10px'}},'Nächster +10% in '+fmtT(3600-(S.malariaElapsed%3600))));
+
+      // Last tick display
+      const lastTickStr=S.lastMalariaTick
+        ? new Date(S.lastMalariaTick).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})
+        : '—';
+      const timeSince=S.lastMalariaTick?Math.floor((Date.now()-S.lastMalariaTick)/60000):null;
+      const timeSinceStr=timeSince!==null?(timeSince<60?`vor ${timeSince} Min.`:`vor ${Math.floor(timeSince/60)}h ${timeSince%60}Min.`):'Noch nie';
+      const overdue=timeSince!==null&&timeSince>=60;
+
+      tc.append(h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'12px'}},
+        h('div',null,
+          h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:'var(--dim)',marginBottom:'2px'}},'LETZTER TICK'),
+          h('div',{style:{fontSize:'20px',fontWeight:'700',color:overdue?'var(--red)':'var(--org)',fontFamily:'monospace'}},lastTickStr),
+          h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:overdue?'var(--red)':'var(--dim)'}},timeSinceStr+(overdue?' ⚠️ FÄLLIG':''))
+        ),
+        h('div',{style:{textAlign:'right'}},
+          h('div',{style:{fontSize:'28px',fontWeight:'900',color:S.malaria>=70?'var(--red)':'var(--org)',fontFamily:'monospace'}},S.malaria+'%'),
+          h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:'var(--dim)'}},'MALARIA')
+        )
+      ));
+
+      // Hourly tick button (the big one)
+      tc.append(h('button',{class:'btn btn-o btn-big btn-full',disabled:S.malaria>=100,style:{marginBottom:'10px',padding:'14px',fontSize:'15px'},onClick:()=>{
+        S.malaria=Math.min(100,S.malaria+10);
+        S.lastMalariaTick=Date.now();
+        addLog(`🦟 Malaria +10% → ${S.malaria}% (stündlicher Tick)`,'malaria');
+        save(S);render();
+      }},'🦟 +10% Stündlicher Tick'));
+
       tc.append(h('div',{class:'btn-row'},
         h('button',{class:'btn btn-g',disabled:S.malaria<=0,onClick:()=>{S.malaria=Math.max(0,S.malaria-20);addLog(`🦟 Malaria → ${S.malaria}% — Pille`,'malaria');save(S);render()}},'💊 −20%'),
         h('button',{class:'btn btn-g',disabled:S.malaria<=0,onClick:()=>{S.malaria=Math.max(0,S.malaria-30);addLog(`🦟 Malaria → ${S.malaria}% — Seltene Medizin`,'malaria');save(S);render()}},'💉 −30%'),
-        h('button',{class:'btn btn-c',disabled:S.malaria<=0,onClick:()=>{S.malaria=0;addLog(`🦟 Malaria → 0% — Wunderheilung`,'malaria');save(S);render()}},'✨ 0%'),
+        h('button',{class:'btn btn-c',disabled:S.malaria<=0,onClick:()=>{S.malaria=0;S.lastMalariaTick=null;addLog(`🦟 Malaria → 0% — Wunderheilung`,'malaria');save(S);render()}},'✨ 0%'),
         h('button',{class:'btn btn-r',disabled:S.malaria>=100,onClick:()=>{S.malaria=Math.min(100,S.malaria+15);addLog(`🦟 Malaria → ${S.malaria}% — Strafe`,'malaria');save(S);render()}},'+15%')
       ));
       el.append(tc);
@@ -396,6 +371,12 @@ function render(){
       }
       return el;
     }));
+
+    // Reset button at bottom of HUD
+    const resetDiv=h('div',{style:{display:'flex',gap:'6px',justifyContent:'center',marginTop:'16px'}});
+    resetDiv.append(h('button',{class:'btn btn-d',onClick:()=>{save(S);toast('💾 Gespeichert!')}},'💾 Speichern'));
+    resetDiv.append(h('button',{class:'btn btn-r',onClick:()=>{if(confirm('⚠️ ALLES zurücksetzen? Spielstand, Challenges und Log werden gelöscht!')){S={...DSTATE};localStorage.removeItem(SKEY);toast('🗑 Zurückgesetzt!');render()}}},'🗑 Reset'));
+    content.append(resetDiv);
   }
 
   // ========== CHALLENGES ==========
