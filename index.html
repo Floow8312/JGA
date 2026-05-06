@@ -12,371 +12,262 @@
 <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkpHQSBMYXN0IE1hbiBTdGFuZGluZyIsCiAgInNob3J0X25hbWUiOiAiSkdBIEx1a2FzIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwYTBjMTAiLAogICJ0aGVtZV9jb2xvciI6ICIjMGEwYzEwIgp9">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
---bg:#0a0c10;--card:#12151c;--card2:#181c26;--brd:#1e2330;
---cyan:#00d4ff;--red:#e74c3c;--grn:#2ecc71;--org:#f39c12;--pur:#9b59b6;
---txt:#e8e8e8;--mut:#8892a4;--dim:#4a5568;
---safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
-}
-body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden;padding-top:var(--safe-t)}
+:root{--bg:#0a0c10;--card:#12151c;--card2:#181c26;--brd:#1e2330;--cyan:#00d4ff;--red:#e74c3c;--grn:#2ecc71;--org:#f39c12;--pur:#9b59b6;--txt:#e8e8e8;--mut:#8892a4;--dim:#4a5568;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden;padding-top:var(--safe-t)}
 button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 input,textarea{font-family:inherit;-webkit-appearance:none}
-
-/* Header */
 .hdr{text-align:center;padding:12px 16px 2px}
-.hdr-sub{font-family:monospace;font-size:9px;letter-spacing:4px;color:rgba(0,212,255,0.5)}
+.hdr-sub{font-family:monospace;font-size:9px;letter-spacing:4px;color:rgba(0,212,255,.5)}
 .hdr-title{font-size:15px;font-weight:900;color:#fff;letter-spacing:1px}
-
-/* Tabs */
-.tabs{display:flex;gap:2px;padding:6px 6px 0;position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--brd)}
-.tab{flex:1;padding:5px 2px;border-radius:4px 4px 0 0;border:none;cursor:pointer;font-size:9px;font-weight:700;
-background:transparent;color:var(--dim);border-bottom:2px solid transparent;transition:all .15s}
-.tab.on{background:rgba(30,35,48,0.5);color:var(--cyan);border-bottom-color:var(--cyan)}
-.tab-icon{font-size:14px;display:block}
-
-/* Content */
-.content{padding:12px 14px;padding-bottom:calc(80px + var(--safe-b));max-width:500px;margin:0 auto}
-
-/* Cards */
+.tabs{display:flex;gap:1px;padding:6px 4px 0;position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--brd)}
+.tab{flex:1;padding:4px 1px;border-radius:4px 4px 0 0;border:none;cursor:pointer;font-size:8px;font-weight:700;background:transparent;color:var(--dim);border-bottom:2px solid transparent;transition:all .15s}
+.tab.on{background:rgba(30,35,48,.5);color:var(--cyan);border-bottom-color:var(--cyan)}
+.tab-icon{font-size:13px;display:block}
+.content{padding:10px 12px;padding-bottom:calc(80px + var(--safe-b));max-width:500px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--brd);border-radius:8px;padding:14px 16px;margin-bottom:10px}
-
-/* Section */
-.sec{margin-bottom:24px}
-.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--brd)}
-.sec-ico{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
-.sec-ico.cy{background:rgba(0,212,255,0.12);border:1px solid rgba(0,212,255,0.25)}
-.sec-ico.or{background:rgba(243,156,18,0.12);border:1px solid rgba(243,156,18,0.25)}
-.sec-ico.pr{background:rgba(155,89,182,0.12);border:1px solid rgba(155,89,182,0.25)}
-.sec-ico.gn{background:rgba(46,204,113,0.12);border:1px solid rgba(46,204,113,0.25)}
-.sec-ico.rd{background:rgba(231,76,60,0.12);border:1px solid rgba(231,76,60,0.25)}
+.sec{margin-bottom:22px}
+.sec-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--brd)}
+.sec-ico{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sec-ico.cy{background:rgba(0,212,255,.12);border:1px solid rgba(0,212,255,.25)}
+.sec-ico.or{background:rgba(243,156,18,.12);border:1px solid rgba(243,156,18,.25)}
+.sec-ico.pr{background:rgba(155,89,182,.12);border:1px solid rgba(155,89,182,.25)}
+.sec-ico.gn{background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.25)}
+.sec-ico.rd{background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.25)}
 .sec-t{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-
-/* Bars */
-.bar{margin-bottom:10px}
-.bar-top{display:flex;justify-content:space-between;margin-bottom:3px}
-.bar-lbl{font-family:monospace;font-size:10px;color:var(--mut)}
-.bar-val{font-family:monospace;font-size:10px;color:var(--dim)}
-.bar-track{height:7px;background:rgba(255,255,255,0.05);border-radius:4px;overflow:hidden}
+.bar{margin-bottom:10px}.bar-top{display:flex;justify-content:space-between;margin-bottom:3px}
+.bar-lbl{font-family:monospace;font-size:10px;color:var(--mut)}.bar-val{font-family:monospace;font-size:10px;color:var(--dim)}
+.bar-track{height:7px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
 .bar-fill{height:100%;border-radius:4px;transition:width .4s ease}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;border:none;cursor:pointer;
-font-size:13px;font-weight:600;padding:7px 14px;transition:all .12s}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:6px;border:none;cursor:pointer;font-size:13px;font-weight:600;padding:7px 14px;transition:all .12s}
 .btn:disabled{opacity:.35;cursor:default}
-.btn-g{background:rgba(46,204,113,0.15);color:var(--grn);border:1px solid rgba(46,204,113,0.3)}
-.btn-r{background:rgba(231,76,60,0.15);color:var(--red);border:1px solid rgba(231,76,60,0.3)}
-.btn-c{background:rgba(0,212,255,0.15);color:var(--cyan);border:1px solid rgba(0,212,255,0.3)}
-.btn-p{background:rgba(155,89,182,0.15);color:var(--pur);border:1px solid rgba(155,89,182,0.3)}
-.btn-o{background:rgba(243,156,18,0.15);color:var(--org);border:1px solid rgba(243,156,18,0.3)}
-.btn-d{background:rgba(74,85,104,0.15);color:var(--dim);border:1px solid rgba(74,85,104,0.3)}
-.btn-big{padding:10px 18px;font-size:14px}
-.btn-full{width:100%}
+.btn-g{background:rgba(46,204,113,.15);color:var(--grn);border:1px solid rgba(46,204,113,.3)}
+.btn-r{background:rgba(231,76,60,.15);color:var(--red);border:1px solid rgba(231,76,60,.3)}
+.btn-c{background:rgba(0,212,255,.15);color:var(--cyan);border:1px solid rgba(0,212,255,.3)}
+.btn-p{background:rgba(155,89,182,.15);color:var(--pur);border:1px solid rgba(155,89,182,.3)}
+.btn-o{background:rgba(243,156,18,.15);color:var(--org);border:1px solid rgba(243,156,18,.3)}
+.btn-d{background:rgba(74,85,104,.15);color:var(--dim);border:1px solid rgba(74,85,104,.3)}
+.btn-big{padding:10px 18px;font-size:14px}.btn-full{width:100%}
 .btn-row{display:flex;flex-wrap:wrap;gap:5px}
-
-/* Stars */
 .stars{display:flex;gap:4px}
 .star{background:none;border:none;cursor:pointer;font-size:26px;padding:2px;transition:all .15s}
-
-/* Input */
 .inp{width:100%;background:#080a0e;border:1px solid var(--brd);border-radius:6px;padding:9px 11px;color:var(--txt);font-size:14px}
-.inp::placeholder{color:var(--dim)}
-.inp-sm{width:60px;font-family:monospace;font-size:13px}
-
-/* Challenge card */
-.ch-diff{font-family:monospace;font-size:9px;padding:1px 6px;border-radius:3px;display:inline-block}
+.inp::placeholder{color:var(--dim)}.inp-sm{width:60px;font-family:monospace;font-size:13px}
 .ch-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
 .ch-meta span{font-family:monospace;font-size:10px;color:var(--dim)}
-
-/* Log */
-.log-row{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid rgba(30,35,48,0.25)}
+.log-row{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid rgba(30,35,48,.25)}
 .log-time{font-family:monospace;font-size:10px;color:var(--dim);flex-shrink:0;width:40px}
 .log-text{font-size:12px}
-
-/* Diff selector */
 .diff-row{display:flex;gap:4px}
-.diff-btn{flex:1;padding:7px 2px;border-radius:6px;border:none;cursor:pointer;font-size:11px;font-weight:700;
-border-bottom:2px solid var(--brd);background:#080a0e;color:var(--dim);transition:all .12s}
-.diff-btn.on{border-bottom-width:2px}
-
-/* Ref selector */
+.diff-btn{flex:1;padding:7px 2px;border-radius:6px;border:none;cursor:pointer;font-size:11px;font-weight:700;border-bottom:2px solid var(--brd);background:#080a0e;color:var(--dim);transition:all .12s}
 .ref-row{display:flex;gap:4px;flex-wrap:wrap}
-.ref-btn{padding:5px 9px;border-radius:5px;border:none;cursor:pointer;font-size:11px;font-weight:600;
-border-bottom:2px solid var(--brd);background:#080a0e;color:var(--dim);transition:all .12s}
-
-/* Toast */
-.toast{position:fixed;bottom:calc(20px + var(--safe-b));left:50%;transform:translateX(-50%);
-background:var(--card2);border:1px solid var(--brd);border-radius:8px;padding:8px 18px;
-font-family:monospace;font-size:12px;z-index:200;pointer-events:none;opacity:0;transition:opacity .3s}
-.toast.show{opacity:1}
-
-/* Symptom */
-.sym{display:flex;gap:8px;align-items:center;padding:4px 0}
-.sym-ico{font-size:17px;flex-shrink:0}
-.sym-name{font-size:12px;font-weight:700}
-.sym-desc{font-size:11px;color:var(--mut)}
-
-/* Rule rows */
-.rule-row{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(30,35,48,0.25)}
-.xp-row{display:flex;gap:8px;padding:3px 0;font-size:12px}
-.xp-val{font-family:monospace;width:40px;flex-shrink:0}
-.xp-desc{color:var(--mut)}
-
-/* Modal overlay */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:150;display:flex;align-items:flex-end;justify-content:center}
-.modal{background:var(--bg);border:1px solid var(--brd);border-radius:12px 12px 0 0;padding:20px 18px;
-padding-bottom:calc(20px + var(--safe-b));width:100%;max-width:500px;max-height:85vh;overflow-y:auto}
-.modal-title{font-size:13px;font-weight:700;color:var(--cyan);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.ref-btn{padding:5px 9px;border-radius:5px;border:none;cursor:pointer;font-size:11px;font-weight:600;border-bottom:2px solid var(--brd);background:#080a0e;color:var(--dim);transition:all .12s}
+.toast{position:fixed;bottom:calc(20px + var(--safe-b));left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--brd);border-radius:8px;padding:8px 18px;font-family:monospace;font-size:12px;z-index:200;pointer-events:none;opacity:0;transition:opacity .3s}.toast.show{opacity:1}
+.sym{display:flex;gap:8px;align-items:center;padding:4px 0}.sym-ico{font-size:17px;flex-shrink:0}.sym-name{font-size:12px;font-weight:700}.sym-desc{font-size:11px;color:var(--mut)}
+.rule-row{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(30,35,48,.25)}
+.xp-row{display:flex;gap:8px;padding:3px 0;font-size:12px}.xp-val{font-family:monospace;width:40px;flex-shrink:0}.xp-desc{color:var(--mut)}
+.ref-card{background:rgba(0,0,0,.3);border:1px solid var(--brd);border-radius:6px;padding:10px 12px;margin-bottom:8px}
+.ref-card .rc-ico{font-size:18px}.ref-card .rc-name{font-size:12px;font-weight:700;margin-bottom:1px}.ref-card .rc-desc{font-size:11px;color:var(--dim);line-height:1.4}.ref-card .rc-meta{font-family:monospace;font-size:9px;color:var(--dim);margin-top:3px;letter-spacing:1px}
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:380px){.ref-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <div id="app"></div>
 <div id="toast" class="toast"></div>
-
 <script>
 // ============================================================
-// DATA
+// DATA — Updated v3
 // ============================================================
 const RANKS=[
-{name:"Deserteur",min:-Infinity,max:-1,color:"#666"},
-{name:"Rekrut",min:0,max:499,color:"#e74c3c"},
-{name:"Gefreiter",min:500,max:999,color:"#f39c12"},
-{name:"Sergeant",min:1000,max:1999,color:"#2ecc71"},
-{name:"Lieutenant",min:2000,max:Infinity,color:"#00d4ff"}
+{name:"Deserteur",min:-Infinity,max:-1,color:"#666",perk:"Bestrafung: Alles einräumen + schlechtester Platz Heimfahrt"},
+{name:"Rekrut",min:0,max:499,color:"#e74c3c",perk:"Keine Perks, kein Schutz"},
+{name:"Gefreiter",min:500,max:999,color:"#f39c12",perk:"+1 Perk seiner Wahl"},
+{name:"Sergeant",min:1000,max:1999,color:"#2ecc71",perk:"+1 weiterer Perk"},
+{name:"Lieutenant",min:2000,max:Infinity,color:"#00d4ff",perk:"+2 Perks auf einmal (Ehrenstatus)"}
 ];
-
 const MALARIA=[
 {pct:30,name:"Leichtes Fieber",desc:"Getränke nur mit schwacher Hand",icon:"🤒"},
-{pct:50,name:"Schüttelfrost",desc:"Muss bei Bestellungen stottern/Akzent",icon:"🥶"},
-{pct:70,name:"Halluzinationen",desc:"Alle mit falschem Namen ansprechen",icon:"😵‍💫"},
-{pct:90,name:"Kritisch",desc:"Peinliches Kleidungsstück + −100 XP",icon:"🔥"},
-{pct:100,name:"Blackout",desc:"Sofortige Bestrafungs-Mission!",icon:"💀"}
+{pct:50,name:"Schüttelfrost",desc:"Akzent bei Bestellungen (Gruppe wählt)",icon:"🥶"},
+{pct:70,name:"Halluzinationen",desc:"Alle Mitspieler mit falschem Namen ansprechen",icon:"😵‍💫"},
+{pct:90,name:"Kritisch",desc:"Geständnis ablegen (peinliche Geschichte) + −100 XP",icon:"🔥"},
+{pct:100,name:"Blackout",desc:"30 Min. NPC-Modus: Nur 1 Satz erlaubt (Gruppe wählt)",icon:"💀"}
+];
+const DIFF={easy:{label:"Easy",xp:50,color:"#2ecc71"},medium:{label:"Medium",xp:100,color:"#f39c12"},hard:{label:"Hard",xp:150,color:"#e74c3c"},boss:{label:"Boss",xp:200,color:"#9b59b6"}};
+const GREFS=["Call of Duty","Far Cry","Need for Speed","Mashed","Andere"];
+const WANTED_RULES=[
+{s:1,xp:-25,h:"Leichtes Handicap (15 Min.)"},
+{s:2,xp:-50,h:"Mittleres Handicap (30 Min.)"},
+{s:3,xp:-75,h:"Schweres Handicap (1 Stunde)"},
+{s:4,xp:-100,h:"Sofortige Straf-Challenge"},
+{s:5,xp:-150,h:"BUSTED! 2× Handicap (1h) + Runde schmeißen"}
+];
+const HANDICAPS_LIGHT=[
+{n:"Invertierte Steuerung",d:"Andere Hand zum Essen/Trinken"},
+{n:"Mute",d:"Nur Gesten, kein Sprechen"},
+{n:"Slow Motion",d:"Alles betont langsam"},
+{n:"Sprachfilter",d:"Jeden Satz mit \"Jawohl, Herr General!\" beenden"},
+{n:"Stehplatz",d:"Darf nicht sitzen"}
+];
+const HANDICAPS_MED=[
+{n:"Open Mic",d:"Alles laut aussprechen bevor er es tut"},
+{n:"Rückwärtsgang",d:"Jeden Satz rückwärts formulieren"},
+{n:"Bodyguard",d:"Max 1m Abstand zu einem Mitspieler"},
+{n:"Sir Lukas",d:"Alle mit \"Sir\"/\"Madame\" + Nachname ansprechen"},
+{n:"Blindflug",d:"Nächste Bestellung blind (zufällig auf Karte zeigen)"}
+];
+const HANDICAPS_HEAVY=[
+{n:"NPC-Modus",d:"Nur ein vorgegebener Satz als Antwort"},
+{n:"Narrator",d:"Alles live kommentieren wie ein Sportreporter"},
+{n:"Übersetzungsbüro",d:"Jeden Satz auf Deutsch + Englisch sagen"},
+{n:"Komplimentmaschine",d:"Erst Kompliment, dann antworten"},
+{n:"Titelträger",d:"Bei Fremden als \"Dr. Lukas, Mini-Sachverständiger\" vorstellen"}
+];
+const BUFFS=[
+{ico:"🛡",n:"Schutzschild",d:"1× Aufgabe/Strafe ablehnen"},
+{ico:"🔀",n:"UNO Reverse",d:"1× Aufgabe an Mitspieler weitergeben"},
+{ico:"💊",n:"Health Pack",d:"Malaria sofort −30%"},
+{ico:"⏸",n:"Pause-Menü",d:"15 Min. Immunität gegen alles"},
+{ico:"🔄",n:"Respawn",d:"1× Fail annullieren, nochmal versuchen"}
+];
+const DEBUFFS=[
+{ico:"🐌",n:"Lag-Spike",d:"30 Min. alles in Zeitlupe",m:"0 Bingos / bestimmte Fails"},
+{ico:"🔇",n:"Stummer Protagonist",d:"15 Min. nur Gesten",m:"Verbotenes Wort 3× gesagt"},
+{ico:"🔄",n:"Invertierte Steuerung",d:"30 Min. andere Hand",m:"Challenge-Fail"},
+{ico:"📢",n:"Open Mic",d:"15 Min. alles laut aussprechen",m:"Wanted-Strafe"},
+{ico:"🎵",n:"Boss-Musik",d:"1h epische Musik beim Eintreten",m:"Malaria 70%+"},
+{ico:"👑",n:"NPC-Modus",d:"30 Min. nur 1 Satz erlaubt",m:"Malaria 100%"},
+{ico:"🚗",n:"Mini-Verbot",d:"\"Mini\" sagen = −25 XP",m:"Mini-Quiz <10 richtig"},
+{ico:"💐",n:"Komplimentzwang",d:"30 Min. erst Kompliment, dann reden",m:"Wanted/Fail"}
 ];
 
-const DIFF={
-easy:{label:"Easy",xp:50,color:"#2ecc71",cls:"btn-g"},
-medium:{label:"Medium",xp:100,color:"#f39c12",cls:"btn-o"},
-hard:{label:"Hard",xp:150,color:"#e74c3c",cls:"btn-r"},
-boss:{label:"Boss",xp:200,color:"#9b59b6",cls:"btn-p"}
-};
-
-const GREFS=["Call of Duty","Far Cry","Need for Speed","Mashed","Andere"];
-
 const DSTATE={xp:0,malaria:0,wanted:0,lastMalariaTick:null,challenges:[],log:[]};
+const SKEY="jga-lms-v2";
 
-// ============================================================
-// STORAGE — localStorage (rock solid on iOS)
-// ============================================================
-const SKEY="jga-lms-v1";
+function save(s){try{localStorage.setItem(SKEY,JSON.stringify(s))}catch(e){}}
+function load(){try{const r=localStorage.getItem(SKEY);if(!r)return null;return{...DSTATE,...JSON.parse(r)}}catch(e){return null}}
+function enc(s){try{return btoa(unescape(encodeURIComponent(JSON.stringify(s))))}catch(e){return null}}
+function dec(c){try{return{...DSTATE,...JSON.parse(decodeURIComponent(escape(atob(c.trim()))))}}catch(e){return null}}
 
-function save(state){
-  try{
-    localStorage.setItem(SKEY,JSON.stringify(state));
-  }catch(e){console.error("Save fail",e)}
-}
-
-function load(){
-  try{
-    const raw=localStorage.getItem(SKEY);
-    if(!raw)return null;
-    const p=JSON.parse(raw);
-    return{...DSTATE,...p};
-  }catch(e){return null}
-}
-
-function encState(s){try{return btoa(unescape(encodeURIComponent(JSON.stringify(s))))}catch(e){return null}}
-function decState(c){try{return{...DSTATE,...JSON.parse(decodeURIComponent(escape(atob(c.trim()))))}}catch(e){return null}}
-
-// ============================================================
-// HELPERS
-// ============================================================
 function getRank(xp){for(let i=RANKS.length-1;i>=0;i--)if(xp>=RANKS[i].min)return{...RANKS[i],idx:i};return{...RANKS[0],idx:0}}
 function ts(){return new Date().toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})}
-function toast(msg,dur=2000){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur)}
-function $(s,p){return(p||document).querySelector(s)}
-function h(tag,attrs,...ch){
+function toast(m,d=2000){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),d)}
+function h(tag,at,...ch){
   const el=document.createElement(tag);
-  if(attrs)Object.entries(attrs).forEach(([k,v])=>{
+  if(at)Object.entries(at).forEach(([k,v])=>{
     if(k==='style'&&typeof v==='object')Object.assign(el.style,v);
     else if(k.startsWith('on'))el.addEventListener(k.slice(2).toLowerCase(),v);
-    else if(k==='disabled'){if(v)el.setAttribute(k,'');else el.removeAttribute(k)}
-    else if(typeof v==='boolean'){if(v)el.setAttribute(k,'');else el.removeAttribute(k)}
+    else if(k==='disabled'||typeof v==='boolean'){if(v)el.setAttribute(k,'');else el.removeAttribute(k)}
     else el.setAttribute(k,v);
   });
   ch.flat(Infinity).forEach(c=>{if(c!=null)el.append(typeof c==='string'?document.createTextNode(c):c)});
   return el;
 }
 
-// ============================================================
-// APP STATE
-// ============================================================
 let S=load()||{...DSTATE};
 let tab='hud';
 let showChForm=false;
 
-function setState(fn){
-  if(typeof fn==='function')S=fn(S);else S={...S,...fn};
-  save(S);
-  render();
-}
-
-function addLog(text,type){S.log=[{time:ts(),text,type},...S.log.slice(0,199)]}
-
-// Save on background
+function addLog(t,type){S.log=[{time:ts(),text:t,type},...S.log.slice(0,199)]}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save(S)});
 window.addEventListener('pagehide',()=>save(S));
-window.addEventListener('beforeunload',()=>save(S));
+
+// ============================================================
+// RENDER HELPERS
+// ============================================================
+function makeBar(l,v,pct,c,g){
+  const d=h('div',{class:'bar'});
+  d.append(h('div',{class:'bar-top'},h('span',{class:'bar-lbl'},l),h('span',{class:'bar-val'},v)));
+  const t=h('div',{class:'bar-track'});
+  t.append(h('div',{class:'bar-fill',style:{width:Math.min(100,Math.max(0,pct))+'%',background:`linear-gradient(90deg,${c},${g||c})`,boxShadow:pct>60?`0 0 8px ${c}40`:'none'}}));
+  d.append(t);return d;
+}
+function makeSec(ico,title,cls,fn){
+  const s=h('div',{class:'sec'});
+  const hd=h('div',{class:'sec-h'});
+  hd.append(h('div',{class:`sec-ico ${cls}`},ico),h('span',{class:'sec-t'},title));
+  s.append(hd,fn());return s;
+}
+function makeRefCard(ico,name,desc,meta,color){
+  const c=h('div',{class:'ref-card'});
+  c.append(h('div',{style:{display:'flex',gap:'8px',alignItems:'flex-start'}},
+    h('span',{class:'rc-ico'},ico),
+    h('div',null,
+      h('div',{class:'rc-name',style:{color:color||'var(--txt)'}},name),
+      h('div',{class:'rc-desc'},desc),
+      meta?h('div',{class:'rc-meta'},meta):null
+    )
+  ));return c;
+}
 
 // ============================================================
 // RENDER
 // ============================================================
 function render(){
-  const app=document.getElementById('app');
-  app.innerHTML='';
+  const app=document.getElementById('app');app.innerHTML='';
+  const rank=getRank(S.xp);const nextR=RANKS[Math.min(rank.idx+1,RANKS.length-1)];
 
-  const rank=getRank(S.xp);
-  const nextR=RANKS[Math.min(rank.idx+1,RANKS.length-1)];
+  app.append(h('div',{class:'hdr'},h('div',{class:'hdr-sub'},'GAME MASTER CONSOLE'),h('div',{class:'hdr-title'},'OPERATION: LAST MAN STANDING')));
 
-  // Header
-  app.append(h('div',{class:'hdr'},
-    h('div',{class:'hdr-sub'},'GAME MASTER CONSOLE'),
-    h('div',{class:'hdr-title'},'OPERATION: LAST MAN STANDING')
-  ));
-
-  // Tabs
+  const TABS=[{id:'hud',l:'HUD',i:'📊'},{id:'challenges',l:'Spiele',i:'🎯'},{id:'log',l:'Log',i:'📜'},{id:'rules',l:'Regeln',i:'📋'},{id:'ref',l:'Referenz',i:'🎭'},{id:'save',l:'Backup',i:'💾'}];
   const tabs=h('div',{class:'tabs'});
-  [{id:'hud',icon:'📊',l:'HUD'},{id:'challenges',icon:'🎯',l:'Spiele'},{id:'log',icon:'📜',l:'Log'},{id:'rules',icon:'📋',l:'Regeln'},{id:'save',icon:'💾',l:'Backup'}]
-  .forEach(t=>{
-    const b=h('button',{class:'tab'+(tab===t.id?' on':''),onClick:()=>{tab=t.id;render()}},
-      h('span',{class:'tab-icon'},t.icon),t.l);
-    tabs.append(b);
-  });
+  TABS.forEach(t=>{tabs.append(h('button',{class:'tab'+(tab===t.id?' on':''),onClick:()=>{tab=t.id;render()}},h('span',{class:'tab-icon'},t.i),t.l))});
   app.append(tabs);
-
-  const content=h('div',{class:'content'});
-  app.append(content);
+  const content=h('div',{class:'content'});app.append(content);
 
   // ========== HUD ==========
   if(tab==='hud'){
-    // Player card
-    const pcard=h('div',{class:'card'});
-    const ptop=h('div',{style:{display:'flex',alignItems:'center',gap:'12px',marginBottom:'14px'}});
-    ptop.append(h('div',{style:{width:'44px',height:'44px',borderRadius:'50%',background:`linear-gradient(135deg,${rank.color},${rank.color}80)`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:'18px',fontWeight:'900',border:`2px solid ${rank.color}60`,boxShadow:`0 0 12px ${rank.color}25`}},'L'));
-    const pinfo=h('div',{style:{flex:'1'}});
-    pinfo.append(h('div',{style:{fontSize:'15px',fontWeight:'700'}},'LUKAS'));
-    pinfo.append(h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:rank.color,letterSpacing:'2px'}},`RANG ${rank.idx} — ${rank.name.toUpperCase()}`));
-    ptop.append(pinfo);
-    const pxp=h('div',{style:{textAlign:'right'}});
-    pxp.append(h('div',{style:{fontSize:'24px',fontWeight:'900',color:rank.color,fontFamily:'monospace'}},String(S.xp)));
-    pxp.append(h('div',{style:{fontFamily:'monospace',fontSize:'8px',color:'var(--dim)'}},'XP'));
-    ptop.append(pxp);
-    pcard.append(ptop);
-
-    // XP bar
+    const pc=h('div',{class:'card'});
+    const pt=h('div',{style:{display:'flex',alignItems:'center',gap:'12px',marginBottom:'14px'}});
+    pt.append(h('div',{style:{width:'44px',height:'44px',borderRadius:'50%',background:`linear-gradient(135deg,${rank.color},${rank.color}80)`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:'18px',fontWeight:'900',border:`2px solid ${rank.color}60`,boxShadow:`0 0 12px ${rank.color}25`}},'L'));
+    pt.append(h('div',{style:{flex:'1'}},h('div',{style:{fontSize:'15px',fontWeight:'700'}},'LUKAS'),h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:rank.color,letterSpacing:'2px'}},`RANG ${rank.idx} — ${rank.name.toUpperCase()}`)));
+    pt.append(h('div',{style:{textAlign:'right'}},h('div',{style:{fontSize:'24px',fontWeight:'900',color:rank.color,fontFamily:'monospace'}},String(S.xp)),h('div',{style:{fontFamily:'monospace',fontSize:'8px',color:'var(--dim)'}},'XP')));
+    pc.append(pt);
     const xpPct=Math.min(100,Math.max(0,(S.xp-Math.max(0,rank.min))/Math.max(1,nextR.min-Math.max(0,rank.min))*100));
-    pcard.append(makeBar('XP → Nächster Rang',`${S.xp} / ${nextR.min===Infinity?'∞':nextR.min}`,xpPct,rank.color,nextR.color));
-    // Malaria bar
-    pcard.append(makeBar('Malaria',S.malaria+'%',S.malaria,S.malaria>=70?'#e74c3c':'#f39c12','#e74c3c'));
-    // Wanted
-    const wdiv=h('div',{style:{marginTop:'4px'}});
-    wdiv.append(h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:'var(--mut)',marginBottom:'4px'}},'WANTED'));
-    const sdiv=h('div',{class:'stars'});
-    for(let i=1;i<=5;i++){
-      sdiv.append(h('button',{class:'star',style:{color:i<=S.wanted?'var(--cyan)':'var(--brd)',filter:i<=S.wanted?'drop-shadow(0 0 4px rgba(0,212,255,0.4))':'none'},
-        onClick:()=>{const nv=S.wanted===i?i-1:i;S.wanted=Math.max(0,Math.min(5,nv));addLog(`⭐ Wanted → ${S.wanted}★`,'wanted');save(S);render()}},'★'));
-    }
-    wdiv.append(sdiv);
-    pcard.append(wdiv);
-    content.append(pcard);
+    pc.append(makeBar('XP → Nächster Rang',`${S.xp} / ${nextR.min===Infinity?'∞':nextR.min}`,xpPct,rank.color,nextR.color));
+    pc.append(makeBar('Malaria',S.malaria+'%',S.malaria,S.malaria>=70?'#e74c3c':'#f39c12','#e74c3c'));
+    const wd=h('div',{style:{marginTop:'4px'}});wd.append(h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:'var(--mut)',marginBottom:'4px'}},'WANTED'));
+    const sd=h('div',{class:'stars'});
+    for(let i=1;i<=5;i++)sd.append(h('button',{class:'star',style:{color:i<=S.wanted?'var(--cyan)':'var(--brd)',filter:i<=S.wanted?'drop-shadow(0 0 4px rgba(0,212,255,.4))':'none'},onClick:()=>{const nv=S.wanted===i?i-1:i;S.wanted=Math.max(0,Math.min(5,nv));addLog(`⭐ Wanted → ${S.wanted}★`,'wanted');save(S);render()}},'★'));
+    wd.append(sd);pc.append(wd);content.append(pc);
 
-    // XP section
+    // XP
     content.append(makeSec('⚡','XP','cy',()=>{
       const el=h('div');
-      el.append(h('div',{class:'btn-row'},
-        ...[{n:25,r:'Stil-Bonus'},{n:50,r:'Kleine Challenge'},{n:100,r:'Mittlere'},{n:150,r:'Große'}].map(x=>
-          h('button',{class:'btn btn-g',onClick:()=>{S.xp+=x.n;addLog(`+${x.n} XP — ${x.r}`,'xp_gain');save(S);render()}},`+${x.n}`))
-      ));
-      el.append(h('div',{class:'btn-row',style:{marginTop:'5px'}},
-        ...[{n:-25,r:'Verbotenes Wort'},{n:-50,r:'Fail'},{n:-75,r:'System-Beschwerde'},{n:-100,r:'Schwere Strafe'}].map(x=>
-          h('button',{class:'btn btn-r',onClick:()=>{S.xp+=x.n;addLog(`${x.n} XP — ${x.r}`,'xp_loss');save(S);render()}},String(x.n)))
-      ));
-      // Custom XP
-      const crow=h('div',{style:{display:'flex',gap:'5px',marginTop:'8px'}});
-      const cinp=h('input',{class:'inp inp-sm',type:'number',placeholder:'±XP'});
-      const crsn=h('input',{class:'inp',style:{flex:'1'},placeholder:'Grund...'});
-      crow.append(cinp,crsn,h('button',{class:'btn btn-p',onClick:()=>{
-        const v=parseInt(cinp.value);if(!isNaN(v)&&crsn.value.trim()){S.xp+=v;addLog(`${v>=0?'+':''}${v} XP — ${crsn.value.trim()}`,v>=0?'xp_gain':'xp_loss');cinp.value='';crsn.value='';save(S);render()}
-      }},'OK'));
-      el.append(crow);
-      return el;
+      el.append(h('div',{class:'btn-row'},...[{n:25,r:'Stil-Bonus'},{n:50,r:'Kleine Challenge'},{n:100,r:'Mittlere'},{n:150,r:'Große'}].map(x=>h('button',{class:'btn btn-g',onClick:()=>{S.xp+=x.n;addLog(`+${x.n} XP — ${x.r}`,'xp_gain');save(S);render()}},`+${x.n}`))));
+      el.append(h('div',{class:'btn-row',style:{marginTop:'5px'}},...[{n:-25,r:'Verbotenes Wort'},{n:-50,r:'Fail'},{n:-75,r:'System-Beschwerde'},{n:-100,r:'Schwere Strafe'},{n:-150,r:'BUSTED'}].map(x=>h('button',{class:'btn btn-r',onClick:()=>{S.xp+=x.n;addLog(`${x.n} XP — ${x.r}`,'xp_loss');save(S);render()}},String(x.n)))));
+      const cr=h('div',{style:{display:'flex',gap:'5px',marginTop:'8px'}});
+      const ci=h('input',{class:'inp inp-sm',type:'number',placeholder:'±XP'});
+      const crs=h('input',{class:'inp',style:{flex:'1'},placeholder:'Grund...'});
+      cr.append(ci,crs,h('button',{class:'btn btn-p',onClick:()=>{const v=parseInt(ci.value);if(!isNaN(v)&&crs.value.trim()){S.xp+=v;addLog(`${v>=0?'+':''}${v} XP — ${crs.value.trim()}`,v>=0?'xp_gain':'xp_loss');ci.value='';crs.value='';save(S);render()}}},'OK'));
+      el.append(cr);return el;
     }));
 
-    // Malaria section
+    // Malaria
     content.append(makeSec('🦟','Malaria','or',()=>{
-      const el=h('div');
-      const tc=h('div',{class:'card'});
-
-      // Last tick display
-      const lastTickStr=S.lastMalariaTick
-        ? new Date(S.lastMalariaTick).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})
-        : '—';
-      const timeSince=S.lastMalariaTick?Math.floor((Date.now()-S.lastMalariaTick)/60000):null;
-      const timeSinceStr=timeSince!==null?(timeSince<60?`vor ${timeSince} Min.`:`vor ${Math.floor(timeSince/60)}h ${timeSince%60}Min.`):'Noch nie';
-      const overdue=timeSince!==null&&timeSince>=60;
-
+      const el=h('div');const tc=h('div',{class:'card'});
+      const lts=S.lastMalariaTick?new Date(S.lastMalariaTick).toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'}):'—';
+      const tsi=S.lastMalariaTick?Math.floor((Date.now()-S.lastMalariaTick)/60000):null;
+      const tsStr=tsi!==null?(tsi<60?`vor ${tsi} Min.`:`vor ${Math.floor(tsi/60)}h ${tsi%60}Min.`):'Noch nie';
+      const over=tsi!==null&&tsi>=60;
       tc.append(h('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'12px'}},
-        h('div',null,
-          h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:'var(--dim)',marginBottom:'2px'}},'LETZTER TICK'),
-          h('div',{style:{fontSize:'20px',fontWeight:'700',color:overdue?'var(--red)':'var(--org)',fontFamily:'monospace'}},lastTickStr),
-          h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:overdue?'var(--red)':'var(--dim)'}},timeSinceStr+(overdue?' ⚠️ FÄLLIG':''))
-        ),
-        h('div',{style:{textAlign:'right'}},
-          h('div',{style:{fontSize:'28px',fontWeight:'900',color:S.malaria>=70?'var(--red)':'var(--org)',fontFamily:'monospace'}},S.malaria+'%'),
-          h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:'var(--dim)'}},'MALARIA')
-        )
+        h('div',null,h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:'var(--dim)',marginBottom:'2px'}},'LETZTER TICK'),h('div',{style:{fontSize:'20px',fontWeight:'700',color:over?'var(--red)':'var(--org)',fontFamily:'monospace'}},lts),h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:over?'var(--red)':'var(--dim)'}},tsStr+(over?' ⚠️ FÄLLIG':''))),
+        h('div',{style:{textAlign:'right'}},h('div',{style:{fontSize:'28px',fontWeight:'900',color:S.malaria>=70?'var(--red)':'var(--org)',fontFamily:'monospace'}},S.malaria+'%'),h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:'var(--dim)'}},'MALARIA'))
       ));
-
-      // Hourly tick button (the big one)
-      tc.append(h('button',{class:'btn btn-o btn-big btn-full',disabled:S.malaria>=100,style:{marginBottom:'10px',padding:'14px',fontSize:'15px'},onClick:()=>{
-        S.malaria=Math.min(100,S.malaria+10);
-        S.lastMalariaTick=Date.now();
-        addLog(`🦟 Malaria +10% → ${S.malaria}% (stündlicher Tick)`,'malaria');
-        save(S);render();
-      }},'🦟 +10% Stündlicher Tick'));
-
+      tc.append(h('button',{class:'btn btn-o btn-big btn-full',disabled:S.malaria>=100,style:{marginBottom:'10px',padding:'14px',fontSize:'15px'},onClick:()=>{S.malaria=Math.min(100,S.malaria+10);S.lastMalariaTick=Date.now();addLog(`🦟 Malaria +10% → ${S.malaria}%`,'malaria');save(S);render()}},'🦟 +10% Stündlicher Tick'));
       tc.append(h('div',{class:'btn-row'},
-        h('button',{class:'btn btn-g',disabled:S.malaria<=0,onClick:()=>{S.malaria=Math.max(0,S.malaria-20);addLog(`🦟 Malaria → ${S.malaria}% — Pille`,'malaria');save(S);render()}},'💊 −20%'),
-        h('button',{class:'btn btn-g',disabled:S.malaria<=0,onClick:()=>{S.malaria=Math.max(0,S.malaria-30);addLog(`🦟 Malaria → ${S.malaria}% — Seltene Medizin`,'malaria');save(S);render()}},'💉 −30%'),
-        h('button',{class:'btn btn-c',disabled:S.malaria<=0,onClick:()=>{S.malaria=0;S.lastMalariaTick=null;addLog(`🦟 Malaria → 0% — Wunderheilung`,'malaria');save(S);render()}},'✨ 0%'),
-        h('button',{class:'btn btn-r',disabled:S.malaria>=100,onClick:()=>{S.malaria=Math.min(100,S.malaria+15);addLog(`🦟 Malaria → ${S.malaria}% — Strafe`,'malaria');save(S);render()}},'+15%')
-      ));
-      el.append(tc);
-
-      // Symptoms
+        h('button',{class:'btn btn-g',disabled:S.malaria<=0,onClick:()=>{S.malaria=Math.max(0,S.malaria-20);addLog(`🦟 → ${S.malaria}% — Pille`,'malaria');save(S);render()}},'💊 −20%'),
+        h('button',{class:'btn btn-g',disabled:S.malaria<=0,onClick:()=>{S.malaria=Math.max(0,S.malaria-30);addLog(`🦟 → ${S.malaria}% — Seltene Medizin`,'malaria');save(S);render()}},'💉 −30%'),
+        h('button',{class:'btn btn-c',disabled:S.malaria<=0,onClick:()=>{S.malaria=0;S.lastMalariaTick=null;addLog(`🦟 → 0% — Erste Hilfe`,'malaria');save(S);render()}},'🎤 Erste Hilfe'),
+        h('button',{class:'btn btn-r',disabled:S.malaria>=100,onClick:()=>{S.malaria=Math.min(100,S.malaria+15);addLog(`🦟 → ${S.malaria}% — Strafe`,'malaria');save(S);render()}},'+15%')
+      ));el.append(tc);
       const syms=MALARIA.filter(m=>S.malaria>=m.pct);
-      if(syms.length){
-        const sc=h('div',{class:'card',style:{borderColor:'rgba(231,76,60,0.2)'}});
-        sc.append(h('div',{style:{fontSize:'11px',color:'var(--red)',fontWeight:'700',marginBottom:'6px',textTransform:'uppercase'}},'Aktive Symptome'));
-        syms.forEach((s,i)=>{
-          const row=h('div',{class:'sym',style:{borderBottom:i<syms.length-1?'1px solid var(--brd)':'none'}});
-          row.append(h('span',{class:'sym-ico'},s.icon));
-          const info=h('div');
-          info.append(h('div',{class:'sym-name'},`${s.name} (${s.pct}%)`));
-          info.append(h('div',{class:'sym-desc'},s.desc));
-          row.append(info);
-          sc.append(row);
-        });
-        el.append(sc);
-      }
+      if(syms.length){const sc=h('div',{class:'card',style:{borderColor:'rgba(231,76,60,.2)'}});sc.append(h('div',{style:{fontSize:'11px',color:'var(--red)',fontWeight:'700',marginBottom:'6px',textTransform:'uppercase'}},'Aktive Symptome'));syms.forEach((s,i)=>{const r=h('div',{class:'sym',style:{borderBottom:i<syms.length-1?'1px solid var(--brd)':'none'}});r.append(h('span',{class:'sym-ico'},s.icon),h('div',null,h('div',{class:'sym-name'},`${s.name} (${s.pct}%)`),h('div',{class:'sym-desc'},s.desc)));sc.append(r)});el.append(sc)}
       return el;
     }));
-
-    // Reset button at bottom of HUD
-    const resetDiv=h('div',{style:{display:'flex',gap:'6px',justifyContent:'center',marginTop:'16px'}});
-    resetDiv.append(h('button',{class:'btn btn-d',onClick:()=>{save(S);toast('💾 Gespeichert!')}},'💾 Speichern'));
-    resetDiv.append(h('button',{class:'btn btn-r',onClick:()=>{if(confirm('⚠️ ALLES zurücksetzen? Spielstand, Challenges und Log werden gelöscht!')){S={...DSTATE};localStorage.removeItem(SKEY);toast('🗑 Zurückgesetzt!');render()}}},'🗑 Reset'));
-    content.append(resetDiv);
+    content.append(h('div',{style:{display:'flex',gap:'6px',justifyContent:'center',marginTop:'14px'}},
+      h('button',{class:'btn btn-d',onClick:()=>{save(S);toast('💾 Gespeichert!')}},'💾 Speichern'),
+      h('button',{class:'btn btn-r',onClick:()=>{if(confirm('⚠️ ALLES zurücksetzen?')){S={...DSTATE};localStorage.removeItem(SKEY);toast('🗑 Reset!');render()}}},'🗑 Reset')
+    ));
   }
 
   // ========== CHALLENGES ==========
@@ -384,22 +275,11 @@ function render(){
     content.append(makeSec('🎯','Challenges','cy',()=>{
       const el=h('div');
       el.append(h('button',{class:'btn btn-c btn-big btn-full',style:{marginBottom:'14px'},onClick:()=>{showChForm=true;render()}},'+ Neue Challenge'));
-
       if(showChForm)el.append(renderChForm());
-
-      const open=S.challenges.filter(c=>!c.result);
-      const done=S.challenges.filter(c=>c.result);
-      if(open.length){
-        el.append(h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:'var(--dim)',marginBottom:'6px'}},`OFFEN (${open.length})`));
-        open.forEach(ch=>el.append(renderChCard(ch)));
-      }
-      if(done.length){
-        el.append(h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:'var(--dim)',marginTop:'18px',marginBottom:'6px'}},`ERLEDIGT (${done.length})`));
-        done.slice().reverse().forEach(ch=>el.append(renderChCard(ch,true)));
-      }
-      if(!S.challenges.length&&!showChForm){
-        el.append(h('div',{style:{textAlign:'center',padding:'30px',color:'var(--dim)',fontFamily:'monospace',fontSize:'11px'}},'Noch keine Challenges.'));
-      }
+      const op=S.challenges.filter(c=>!c.result),dn=S.challenges.filter(c=>c.result);
+      if(op.length){el.append(h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:'var(--dim)',marginBottom:'6px'}},`OFFEN (${op.length})`));op.forEach(ch=>el.append(renderChCard(ch)))}
+      if(dn.length){el.append(h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:'var(--dim)',marginTop:'16px',marginBottom:'6px'}},`ERLEDIGT (${dn.length})`));dn.slice().reverse().forEach(ch=>el.append(renderChCard(ch,true)))}
+      if(!S.challenges.length&&!showChForm)el.append(h('div',{style:{textAlign:'center',padding:'30px',color:'var(--dim)',fontFamily:'monospace',fontSize:'11px'}},'Noch keine Challenges.'));
       return el;
     }));
   }
@@ -409,15 +289,10 @@ function render(){
     content.append(makeSec('📜','Event-Log','pr',()=>{
       const el=h('div');
       if(!S.log.length){el.append(h('div',{style:{textAlign:'center',padding:'30px',color:'var(--dim)',fontFamily:'monospace',fontSize:'11px'}},'Keine Events.'));return el}
-      S.log.slice(0,50).forEach(e=>{
-        const colors={xp_gain:'var(--grn)',xp_loss:'var(--red)',malaria:'var(--org)',wanted:'var(--cyan)',system:'var(--mut)'};
-        const row=h('div',{class:'log-row'});
-        row.append(h('span',{class:'log-time'},e.time));
-        row.append(h('span',{class:'log-text',style:{color:colors[e.type]||'var(--mut)'}},e.text));
-        el.append(row);
-      });
-      if(S.log.length>50)el.append(h('div',{style:{textAlign:'center',color:'var(--dim)',fontSize:'11px',padding:'8px'}},`...und ${S.log.length-50} weitere`));
-      el.append(h('button',{class:'btn btn-d btn-full',style:{marginTop:'10px'},onClick:()=>{S.log=[];save(S);render()}},'Log leeren'));
+      const cols={xp_gain:'var(--grn)',xp_loss:'var(--red)',malaria:'var(--org)',wanted:'var(--cyan)',system:'var(--mut)'};
+      S.log.slice(0,50).forEach(e=>{const r=h('div',{class:'log-row'});r.append(h('span',{class:'log-time'},e.time),h('span',{class:'log-text',style:{color:cols[e.type]||'var(--mut)'}},e.text));el.append(r)});
+      if(S.log.length>50)el.append(h('div',{style:{textAlign:'center',color:'var(--dim)',fontSize:'11px',padding:'6px'}},`...+${S.log.length-50} weitere`));
+      el.append(h('button',{class:'btn btn-d btn-full',style:{marginTop:'8px'},onClick:()=>{S.log=[];save(S);render()}},'Log leeren'));
       return el;
     }));
   }
@@ -427,197 +302,125 @@ function render(){
     // Ranks
     content.append(makeSec('🎖','Ränge','or',()=>{
       const el=h('div');
-      RANKS.forEach((r,i)=>{
-        const row=h('div',{class:'rule-row',style:{justifyContent:'space-between',background:rank.idx===i?`${r.color}10`:'transparent',borderLeft:rank.idx===i?`3px solid ${r.color}`:'3px solid transparent',padding:'6px 10px'}});
-        row.append(h('span',{style:{fontSize:'13px',fontWeight:'700',color:r.color}},r.name));
-        row.append(h('span',{style:{fontFamily:'monospace',fontSize:'11px',color:'var(--dim)'}},r.min===-Infinity?'< 0':r.max===Infinity?`${r.min}+`:`${r.min}–${r.max}`+' XP'));
-        el.append(row);
-      });
-      return el;
+      RANKS.forEach((r,i)=>{const row=h('div',{style:{display:'flex',justifyContent:'space-between',padding:'7px 10px',borderBottom:'1px solid rgba(30,35,48,.25)',background:rank.idx===i?`${r.color}10`:'transparent',borderLeft:rank.idx===i?`3px solid ${r.color}`:'3px solid transparent'}});
+        const left=h('div');left.append(h('span',{style:{fontSize:'13px',fontWeight:'700',color:r.color}},r.name));left.append(h('div',{style:{fontSize:'11px',color:'var(--dim)'}},r.perk));
+        row.append(left,h('span',{style:{fontFamily:'monospace',fontSize:'11px',color:'var(--dim)',whiteSpace:'nowrap'}},r.min===-Infinity?'< 0':r.max===Infinity?`${r.min}+`:`${r.min}–${r.max}`+' XP'));
+        el.append(row)});return el;
     }));
     // Malaria
-    content.append(makeSec('🦟','Malaria','or',()=>{
+    content.append(makeSec('🦟','Malaria-Schwellen','or',()=>{
       const el=h('div');
-      MALARIA.forEach(m=>{
-        const row=h('div',{class:'sym',style:{opacity:S.malaria>=m.pct?1:0.4,borderBottom:'1px solid rgba(30,35,48,0.25)',padding:'5px 0'}});
-        row.append(h('span',{class:'sym-ico'},m.icon));
-        const info=h('div');
-        info.append(h('div',{class:'sym-name'},`${m.pct}% — ${m.name}`));
-        info.append(h('div',{class:'sym-desc'},m.desc));
-        row.append(info);
-        el.append(row);
-      });
-      return el;
+      MALARIA.forEach((m,i)=>{const r=h('div',{class:'sym',style:{opacity:S.malaria>=m.pct?1:.4,borderBottom:'1px solid rgba(30,35,48,.25)',padding:'5px 0'}});r.append(h('span',{class:'sym-ico'},m.icon),h('div',null,h('div',{class:'sym-name'},`${m.pct}% — ${m.name}`),h('div',{class:'sym-desc'},m.desc)));el.append(r)});
+      const mc=h('div',{class:'card',style:{marginTop:'8px'}});
+      mc.append(h('div',{style:{fontSize:'11px',color:'var(--grn)',fontWeight:'700',marginBottom:'4px'}},'HEILMITTEL'));
+      [['💊 Pille (Shot)','−20%','Unbegrenzt'],['💉 Seltene Medizin','−30%','3× gesamt'],['🎤 Erste Hilfe (60s Vortrag)','→ 0%','Nur bei Applaus']].forEach(([t,e,l])=>{
+        const r=h('div',{style:{display:'flex',gap:'8px',padding:'3px 0',fontSize:'12px'}});r.append(h('span',{style:{color:'var(--grn)',width:'140px',flexShrink:'0'}},t),h('span',{style:{color:'var(--org)',width:'45px'}},e),h('span',{style:{color:'var(--dim)'}},l));mc.append(r)});
+      el.append(mc);return el;
     }));
     // Wanted
-    content.append(makeSec('⭐','Wanted','cy',()=>{
+    content.append(makeSec('⭐','Wanted-Level','cy',()=>{
       const el=h('div');
-      [{s:1,e:'Verwarnung'},{s:2,e:'−50 XP'},{s:3,e:'1h Handicap'},{s:4,e:'Strafaufgabe + −100 XP'},{s:5,e:'BUSTED!'}].forEach(w=>{
-        const row=h('div',{class:'rule-row',style:{opacity:S.wanted>=w.s?1:0.4}});
-        row.append(h('span',{style:{fontSize:'11px',color:'var(--cyan)',width:'55px',fontFamily:'monospace'}},'★'.repeat(w.s)+'☆'.repeat(5-w.s)));
-        row.append(h('span',{style:{fontSize:'12px',color:'var(--mut)'}},w.e));
-        el.append(row);
-      });
+      WANTED_RULES.forEach(w=>{const r=h('div',{class:'rule-row',style:{opacity:S.wanted>=w.s?1:.4}});r.append(h('span',{style:{fontSize:'11px',color:'var(--cyan)',width:'55px',fontFamily:'monospace'}},'★'.repeat(w.s)+'☆'.repeat(5-w.s)),h('span',{style:{color:'var(--red)',fontFamily:'monospace',fontSize:'11px',width:'40px'}},`${w.xp}`),h('span',{style:{fontSize:'12px',color:'var(--mut)'}},w.h));el.append(r)});
+      el.append(h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:'var(--dim)',marginTop:'6px',padding:'6px 0'}},'Cooldown: Alle 2h automatisch −1★'));
       return el;
     }));
     // XP Table
     content.append(makeSec('📊','XP-Tabelle','gn',()=>{
       const el=h('div');
-      const c1=h('div',{class:'card'});
-      c1.append(h('div',{style:{fontSize:'11px',color:'var(--grn)',fontWeight:'700',marginBottom:'4px'}},'VERDIENEN'));
-      [['+25','Stil-Bonus'],['+50','Kleine Challenge'],['+100','Mittlere'],['+150','Große'],['+200','Boss']].forEach(([x,d])=>{
-        const r=h('div',{class:'xp-row'});r.append(h('span',{class:'xp-val',style:{color:'var(--grn)'}},x),h('span',{class:'xp-desc'},d));c1.append(r);
-      });
-      el.append(c1);
-      const c2=h('div',{class:'card'});
-      c2.append(h('div',{style:{fontSize:'11px',color:'var(--red)',fontWeight:'700',marginBottom:'4px'}},'VERLIEREN'));
-      [['−25','Verbotenes Wort'],['−50','Fail'],['−75','System-Beschwerde'],['−100','Malaria 90% / Wanted 4★']].forEach(([x,d])=>{
-        const r=h('div',{class:'xp-row'});r.append(h('span',{class:'xp-val',style:{color:'var(--red)'}},x),h('span',{class:'xp-desc'},d));c2.append(r);
-      });
-      el.append(c2);
+      const c1=h('div',{class:'card'});c1.append(h('div',{style:{fontSize:'11px',color:'var(--grn)',fontWeight:'700',marginBottom:'4px'}},'VERDIENEN'));
+      [['+25','Stil-Bonus'],['+50','Easy Challenge'],['+100','Medium'],['+150','Hard'],['+200','Boss']].forEach(([x,d])=>{c1.append(h('div',{class:'xp-row'},h('span',{class:'xp-val',style:{color:'var(--grn)'}},x),h('span',{class:'xp-desc'},d)))});el.append(c1);
+      const c2=h('div',{class:'card'});c2.append(h('div',{style:{fontSize:'11px',color:'var(--red)',fontWeight:'700',marginBottom:'4px'}},'VERLIEREN'));
+      [['−25','Verbotenes Wort'],['−50','Challenge Fail/Verweigerung'],['−75','System-Beschwerde'],['−100','Malaria 90% / Wanted 4★'],['−150','BUSTED (5★)']].forEach(([x,d])=>{c2.append(h('div',{class:'xp-row'},h('span',{class:'xp-val',style:{color:'var(--red)'}},x),h('span',{class:'xp-desc'},d)))});el.append(c2);
+      return el;
+    }));
+  }
+
+  // ========== REFERENCE ==========
+  if(tab==='ref'){
+    // Handicaps
+    content.append(makeSec('🎭','Handicaps — Leicht','gn',()=>{
+      const el=h('div');el.append(h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:'var(--dim)',marginBottom:'6px'}},'15 MINUTEN'));
+      HANDICAPS_LIGHT.forEach((hc,i)=>el.append(makeRefCard(`${i+1}`,hc.n,hc.d,null,'var(--grn)')));return el;
+    }));
+    content.append(makeSec('🎭','Handicaps — Mittel','or',()=>{
+      const el=h('div');el.append(h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:'var(--dim)',marginBottom:'6px'}},'30 MINUTEN'));
+      HANDICAPS_MED.forEach((hc,i)=>el.append(makeRefCard(`${i+6}`,hc.n,hc.d,null,'var(--org)')));return el;
+    }));
+    content.append(makeSec('🎭','Handicaps — Schwer','rd',()=>{
+      const el=h('div');el.append(h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:'var(--dim)',marginBottom:'6px'}},'1 STUNDE'));
+      HANDICAPS_HEAVY.forEach((hc,i)=>el.append(makeRefCard(`${i+11}`,hc.n,hc.d,null,'var(--red)')));return el;
+    }));
+    // Buffs
+    content.append(makeSec('🛡','Buffs / Perks','gn',()=>{
+      const el=h('div');el.append(h('div',{style:{fontFamily:'monospace',fontSize:'9px',color:'var(--dim)',marginBottom:'6px'}},'MAX 1/TAG ÜBER ACHIEVEMENTS + RANG-BELOHNUNGEN'));
+      const g=h('div',{class:'ref-grid'});
+      BUFFS.forEach(b=>g.append(makeRefCard(b.ico,b.n,b.d,'EINMALIGER EINSATZ','var(--grn)')));
+      el.append(g);return el;
+    }));
+    // Debuffs
+    content.append(makeSec('💀','Debuffs','rd',()=>{
+      const el=h('div');
+      const g=h('div',{class:'ref-grid'});
+      DEBUFFS.forEach(d=>g.append(makeRefCard(d.ico,d.n,d.d,'Auslöser: '+d.m,'var(--red)')));
+      el.append(g);return el;
+    }));
+    // Wanted triggers
+    content.append(makeSec('⭐','Wanted-Auslöser','cy',()=>{
+      const el=h('div');
+      [{v:'Verbotenes Wort',s:'+1★'},{v:'Über Aufgabe beschweren',s:'+1★'},{v:'Handy ohne Erlaubnis',s:'+1★'},{v:'Challenge verweigern',s:'+2★'},{v:'Zu gut bei einem Spiel',s:'+1★'}].forEach(w=>{
+        const r=h('div',{class:'rule-row'});r.append(h('span',{style:{fontSize:'12px',color:'var(--mut)',flex:'1'}},w.v),h('span',{style:{fontFamily:'monospace',fontSize:'12px',color:'var(--cyan)'}},w.s));el.append(r)});
       return el;
     }));
   }
 
   // ========== BACKUP ==========
   if(tab==='save'){
-    content.append(makeSec('💾','Backup & Speicher','pr',()=>{
+    content.append(makeSec('💾','Backup','pr',()=>{
       const el=h('div');
-
-      // Manual save
-      const c1=h('div',{class:'card'});
-      c1.append(h('div',{style:{fontSize:'12px',fontWeight:'700',marginBottom:'6px',textTransform:'uppercase'}},'Manuell Speichern'));
-      c1.append(h('p',{style:{fontSize:'12px',color:'var(--mut)',marginBottom:'8px'}},'Die App speichert automatisch. Zur Sicherheit:'));
-      c1.append(h('button',{class:'btn btn-g btn-big btn-full',onClick:()=>{save(S);toast('✅ Gespeichert!')}},'💾 Jetzt Speichern'));
-      el.append(c1);
-
-      // Code backup
-      const c2=h('div',{class:'card'});
-      c2.append(h('div',{style:{fontSize:'12px',fontWeight:'700',marginBottom:'6px',textTransform:'uppercase'}},'Spielstand-Code'));
-      c2.append(h('p',{style:{fontSize:'12px',color:'var(--mut)',marginBottom:'8px',lineHeight:'1.6'}},'Generiere einen Backup-Code. Kopiere ihn in deine Notizen oder WhatsApp. Falls nötig, füge ihn hier ein.'));
-      const ta=h('textarea',{class:'inp',rows:'4',placeholder:'Code hier...',style:{fontFamily:'monospace',fontSize:'9px',marginBottom:'8px',wordBreak:'break-all',color:'var(--cyan)',resize:'vertical'}});
-      c2.append(h('button',{class:'btn btn-c btn-big btn-full',style:{marginBottom:'8px'},onClick:()=>{const c=encState(S);if(c){ta.value=c;toast('✅ Code generiert!')}}},'📋 Code generieren'));
-      c2.append(ta);
-      const brow=h('div',{style:{display:'flex',gap:'6px'}});
-      brow.append(h('button',{class:'btn btn-o',style:{flex:'1'},onClick:()=>{if(ta.value){navigator.clipboard?.writeText(ta.value).then(()=>toast('📋 Kopiert!')).catch(()=>{ta.select();document.execCommand('copy');toast('📋 Kopiert!')})}}},'📋 Kopieren'));
-      brow.append(h('button',{class:'btn btn-g',style:{flex:'1'},onClick:()=>{if(!ta.value.trim())return;const d=decState(ta.value);if(d){S=d;save(S);ta.value='';toast('✅ Spielstand geladen!');render()}else{toast('❌ Ungültiger Code!')}}},'📥 Laden'));
-      c2.append(brow);
+      const c1=h('div',{class:'card'});c1.append(h('div',{style:{fontSize:'12px',fontWeight:'700',marginBottom:'6px',textTransform:'uppercase'}},'Manuell Speichern'),h('button',{class:'btn btn-g btn-big btn-full',onClick:()=>{save(S);toast('✅ Gespeichert!')}},'💾 Jetzt Speichern'));el.append(c1);
+      const c2=h('div',{class:'card'});c2.append(h('div',{style:{fontSize:'12px',fontWeight:'700',marginBottom:'6px',textTransform:'uppercase'}},'Spielstand-Code'),h('p',{style:{fontSize:'12px',color:'var(--mut)',marginBottom:'8px',lineHeight:'1.6'}},'Code generieren → kopieren → bei Bedarf hier einfügen.'));
+      const ta=h('textarea',{class:'inp',rows:'3',placeholder:'Code hier...',style:{fontFamily:'monospace',fontSize:'9px',marginBottom:'8px',wordBreak:'break-all',color:'var(--cyan)',resize:'vertical'}});
+      c2.append(h('button',{class:'btn btn-c btn-big btn-full',style:{marginBottom:'8px'},onClick:()=>{const c=enc(S);if(c){ta.value=c;toast('✅ Code generiert!')}}},'📋 Code generieren'),ta);
+      c2.append(h('div',{style:{display:'flex',gap:'6px'}},h('button',{class:'btn btn-o',style:{flex:'1'},onClick:()=>{if(ta.value)navigator.clipboard?.writeText(ta.value).then(()=>toast('📋 Kopiert!')).catch(()=>{ta.select();document.execCommand('copy');toast('📋 Kopiert!')})}},'📋 Kopieren'),h('button',{class:'btn btn-g',style:{flex:'1'},onClick:()=>{if(!ta.value.trim())return;const d=dec(ta.value);if(d){S=d;save(S);ta.value='';toast('✅ Geladen!');render()}else toast('❌ Ungültiger Code!')}},'📥 Laden')));
       el.append(c2);
-
-      // Danger
-      const c3=h('div',{class:'card',style:{borderColor:'rgba(231,76,60,0.2)',marginTop:'16px'}});
-      c3.append(h('div',{style:{fontSize:'12px',fontWeight:'700',marginBottom:'6px',color:'var(--red)',textTransform:'uppercase'}},'Danger Zone'));
-      c3.append(h('button',{class:'btn btn-r btn-full',onClick:()=>{if(confirm('⚠️ ALLES zurücksetzen?')){S={...DSTATE};localStorage.removeItem(SKEY);render()}}},'🗑 Alles zurücksetzen'));
-      el.append(c3);
+      const c3=h('div',{class:'card',style:{borderColor:'rgba(231,76,60,.2)',marginTop:'14px'}});c3.append(h('div',{style:{fontSize:'12px',fontWeight:'700',marginBottom:'6px',color:'var(--red)',textTransform:'uppercase'}},'Danger Zone'),h('button',{class:'btn btn-r btn-full',onClick:()=>{if(confirm('⚠️ ALLES zurücksetzen?')){S={...DSTATE};localStorage.removeItem(SKEY);render()}}},'🗑 Alles zurücksetzen'));el.append(c3);
       return el;
     }));
   }
 }
 
 // ============================================================
-// HELPER RENDERERS
+// CHALLENGE FORM & CARD
 // ============================================================
-function makeBar(label,valueStr,pct,color,glow){
-  const d=h('div',{class:'bar'});
-  const top=h('div',{class:'bar-top'});
-  top.append(h('span',{class:'bar-lbl'},label),h('span',{class:'bar-val'},valueStr));
-  d.append(top);
-  const track=h('div',{class:'bar-track'});
-  track.append(h('div',{class:'bar-fill',style:{width:Math.min(100,Math.max(0,pct))+'%',background:`linear-gradient(90deg,${color},${glow||color})`,boxShadow:pct>60?`0 0 8px ${color}40`:'none'}}));
-  d.append(track);
-  return d;
-}
-
-function makeSec(icon,title,cls,contentFn){
-  const s=h('div',{class:'sec'});
-  const hd=h('div',{class:'sec-h'});
-  hd.append(h('div',{class:`sec-ico ${cls}`},icon));
-  hd.append(h('span',{class:'sec-t'},title));
-  s.append(hd);
-  s.append(contentFn());
-  return s;
-}
-
 function renderChForm(){
   let diff='medium',gref='Andere';
-  const wrap=h('div',{class:'card',style:{borderColor:'rgba(0,212,255,0.2)'}});
-  wrap.append(h('div',{class:'modal-title'},'Neue Challenge'));
-  
-  const nameInp=h('input',{class:'inp',placeholder:'Name...',style:{marginBottom:'10px'}});
-  wrap.append(nameInp);
-
-  wrap.append(h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:'var(--dim)',marginBottom:'6px'}},'SCHWIERIGKEIT'));
-  const drow=h('div',{class:'diff-row',style:{marginBottom:'10px'}});
-  Object.entries(DIFF).forEach(([k,v])=>{
-    const b=h('button',{class:'diff-btn'+(diff===k?' on':''),style:{color:diff===k?v.color:'var(--dim)',borderBottomColor:diff===k?v.color:'var(--brd)'},
-      onClick:()=>{diff=k;drow.querySelectorAll('.diff-btn').forEach((b2,i2)=>{const kk=Object.keys(DIFF)[i2];const vv=DIFF[kk];b2.className='diff-btn'+(kk===k?' on':'');b2.style.color=kk===k?vv.color:'var(--dim)';b2.style.borderBottomColor=kk===k?vv.color:'var(--brd)'})}
-    },v.label,h('br'),h('span',{style:{fontFamily:'monospace',fontSize:'10px'}},v.xp+'XP'));
-    drow.append(b);
-  });
-  wrap.append(drow);
-
-  wrap.append(h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:'var(--dim)',marginBottom:'6px'}},'SPIELREFERENZ'));
-  const rrow=h('div',{class:'ref-row',style:{marginBottom:'10px'}});
-  GREFS.forEach(g=>{
-    const b=h('button',{class:'ref-btn',style:{color:gref===g?'var(--pur)':'var(--dim)',borderBottomColor:gref===g?'var(--pur)':'var(--brd)'},
-      onClick:()=>{gref=g;rrow.querySelectorAll('.ref-btn').forEach((b2,i2)=>{const gg=GREFS[i2];b2.style.color=gg===g?'var(--pur)':'var(--dim)';b2.style.borderBottomColor=gg===g?'var(--pur)':'var(--brd)'})}
-    },g);
-    rrow.append(b);
-  });
-  wrap.append(rrow);
-
-  const notesInp=h('textarea',{class:'inp',rows:'2',placeholder:'Notizen (optional)...',style:{marginBottom:'10px',resize:'vertical'}});
-  wrap.append(notesInp);
-
-  const btns=h('div',{style:{display:'flex',gap:'8px'}});
-  btns.append(h('button',{class:'btn btn-g btn-big',style:{flex:'1'},onClick:()=>{
-    const name=nameInp.value.trim();if(!name)return;
-    S.challenges.push({id:Date.now(),name,difficulty:diff,gameRef:gref,notes:notesInp.value.trim(),result:null});
-    addLog(`🎯 Challenge: ${name}`,'system');
-    showChForm=false;save(S);render();
-  }},'✓ Anlegen'));
-  btns.append(h('button',{class:'btn btn-d btn-big',onClick:()=>{showChForm=false;render()}},'✕'));
-  wrap.append(btns);
-  return wrap;
+  const w=h('div',{class:'card',style:{borderColor:'rgba(0,212,255,.2)'}});
+  w.append(h('div',{style:{fontSize:'12px',color:'var(--cyan)',fontWeight:'700',textTransform:'uppercase',marginBottom:'10px'}},'Neue Challenge'));
+  const ni=h('input',{class:'inp',placeholder:'Name...',style:{marginBottom:'8px'}});w.append(ni);
+  w.append(h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:'var(--dim)',marginBottom:'4px'}},'SCHWIERIGKEIT'));
+  const dr=h('div',{class:'diff-row',style:{marginBottom:'8px'}});
+  Object.entries(DIFF).forEach(([k,v])=>{dr.append(h('button',{class:'diff-btn'+(diff===k?' on':''),style:{color:diff===k?v.color:'var(--dim)',borderBottomColor:diff===k?v.color:'var(--brd)'},onClick:()=>{diff=k;dr.querySelectorAll('.diff-btn').forEach((b,i)=>{const kk=Object.keys(DIFF)[i],vv=DIFF[kk];b.className='diff-btn'+(kk===k?' on':'');b.style.color=kk===k?vv.color:'var(--dim)';b.style.borderBottomColor=kk===k?vv.color:'var(--brd)'})}},v.label+' ',h('span',{style:{fontFamily:'monospace',fontSize:'10px'}},v.xp+'XP')))});w.append(dr);
+  w.append(h('div',{style:{fontFamily:'monospace',fontSize:'10px',color:'var(--dim)',marginBottom:'4px'}},'SPIELREFERENZ'));
+  const rr=h('div',{class:'ref-row',style:{marginBottom:'8px'}});
+  GREFS.forEach(g=>{rr.append(h('button',{class:'ref-btn',style:{color:gref===g?'var(--pur)':'var(--dim)',borderBottomColor:gref===g?'var(--pur)':'var(--brd)'},onClick:()=>{gref=g;rr.querySelectorAll('.ref-btn').forEach((b,i)=>{const gg=GREFS[i];b.style.color=gg===g?'var(--pur)':'var(--dim)';b.style.borderBottomColor=gg===g?'var(--pur)':'var(--brd)'})}},g))});w.append(rr);
+  const nti=h('textarea',{class:'inp',rows:'2',placeholder:'Notizen (optional)...',style:{marginBottom:'8px',resize:'vertical'}});w.append(nti);
+  w.append(h('div',{style:{display:'flex',gap:'8px'}},h('button',{class:'btn btn-g btn-big',style:{flex:'1'},onClick:()=>{const n=ni.value.trim();if(!n)return;S.challenges.push({id:Date.now(),name:n,difficulty:diff,gameRef:gref,notes:nti.value.trim(),result:null});addLog(`🎯 Challenge: ${n}`,'system');showChForm=false;save(S);render()}},'✓ Anlegen'),h('button',{class:'btn btn-d btn-big',onClick:()=>{showChForm=false;render()}},'✕')));
+  return w;
 }
-
-function renderChCard(ch,completed){
+function renderChCard(ch,done){
   const d=DIFF[ch.difficulty];
-  const card=h('div',{class:'card',style:{borderColor:completed?(ch.result==='pass'?'rgba(46,204,113,0.2)':'rgba(231,76,60,0.2)'):'var(--brd)',opacity:completed?0.6:1}});
-  
-  const title=h('div',{style:{fontSize:'14px',fontWeight:'700',marginBottom:'4px'}});
-  if(completed)title.append(ch.result==='pass'?'✅ ':'❌ ');
-  title.append(ch.name);
-  card.append(title);
-
-  const meta=h('div',{class:'ch-meta'});
-  meta.append(h('span',{class:'ch-diff',style:{background:`${d.color}20`,color:d.color,border:`1px solid ${d.color}30`}},d.label));
-  meta.append(h('span',null,ch.gameRef));
-  meta.append(h('span',{style:{color:d.color}},d.xp+' XP'));
-  card.append(meta);
-
-  if(ch.notes)card.append(h('div',{style:{fontSize:'12px',color:'var(--dim)',fontStyle:'italic',marginTop:'4px'}},ch.notes));
-
-  if(!completed){
-    const btns=h('div',{style:{display:'flex',gap:'6px',marginTop:'10px'}});
-    btns.append(h('button',{class:'btn btn-g',style:{flex:'1'},onClick:()=>{
-      const xp=d.xp;S.xp+=xp;
-      S.challenges=S.challenges.map(c=>c.id===ch.id?{...c,result:'pass'}:c);
-      addLog(`✅ ${ch.name} (+${xp} XP)`,'xp_gain');save(S);render();
-    }},'✓ Bestanden'));
-    btns.append(h('button',{class:'btn btn-r',style:{flex:'1'},onClick:()=>{
-      const xp=-Math.round(d.xp*0.5);S.xp+=xp;
-      S.challenges=S.challenges.map(c=>c.id===ch.id?{...c,result:'fail'}:c);
-      addLog(`❌ ${ch.name} (${xp} XP)`,'xp_loss');save(S);render();
-    }},'✕ Fail'));
-    card.append(btns);
-  }
-  return card;
+  const c=h('div',{class:'card',style:{borderColor:done?(ch.result==='pass'?'rgba(46,204,113,.2)':'rgba(231,76,60,.2)'):'var(--brd)',opacity:done?.6:1}});
+  c.append(h('div',{style:{fontSize:'14px',fontWeight:'700',marginBottom:'4px'}},(done?(ch.result==='pass'?'✅ ':'❌ '):'')+ch.name));
+  const m=h('div',{class:'ch-meta'});m.append(h('span',{style:{fontFamily:'monospace',fontSize:'9px',padding:'1px 6px',borderRadius:'3px',background:`${d.color}20`,color:d.color,border:`1px solid ${d.color}30`}},d.label),h('span',null,ch.gameRef),h('span',{style:{color:d.color}},d.xp+' XP'));c.append(m);
+  if(ch.notes)c.append(h('div',{style:{fontSize:'12px',color:'var(--dim)',fontStyle:'italic',marginTop:'4px'}},ch.notes));
+  if(!done)c.append(h('div',{style:{display:'flex',gap:'6px',marginTop:'10px'}},
+    h('button',{class:'btn btn-g',style:{flex:'1'},onClick:()=>{S.xp+=d.xp;S.challenges=S.challenges.map(x=>x.id===ch.id?{...x,result:'pass'}:x);addLog(`✅ ${ch.name} (+${d.xp} XP)`,'xp_gain');save(S);render()}},'✓ Bestanden'),
+    h('button',{class:'btn btn-r',style:{flex:'1'},onClick:()=>{const l=-Math.round(d.xp*.5);S.xp+=l;S.challenges=S.challenges.map(x=>x.id===ch.id?{...x,result:'fail'}:x);addLog(`❌ ${ch.name} (${l} XP)`,'xp_loss');save(S);render()}},'✕ Fail')
+  ));
+  return c;
 }
 
-// Initial render
 render();
 </script>
-
 </body>
 </html>
